@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jokenpô Arena</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <p class="subtitulo">A BATALHA COMEÇOU</p>
+            <h1>JOKENPÔ <span>ARENA</span></h1>
+            <p class="descricao">Pedra, papel e tesoura. Quem será o campeão?</p>
+        </header>
+
+        <section class="arena">
+
+            <div class="personagem">
+                <div class="avatar jogador-avatar">♟</div>
+                <h2>JOGADOR</h2>
+                <p class="pontuacao">{{ jogadorresultado }}</p>
+            </div>
+
+            <div class="versus">VS</div>
+
+            <div class="personagem">
+                <div class="avatar computador-avatar">⚙</div>
+                <h2>COMPUTADOR</h2>
+                <p class="pontuacao">{{ computadorresultado }}</p>
+            </div>
+
+        </section>
+
+        {% if jogadorresultado < 5 and computadorresultado < 5 %}
+
+            <section class="escolhas">
+                <h2>ESCOLHA SUA JOGADA</h2>
+
+                <form method="POST" class="botoes-jogada">
+
+                    <button type="submit" name="escolha" value="pedra">
+                        <span>✊</span>
+                        Pedra
+                    </button>
+
+                    <button type="submit" name="escolha" value="papel">
+                        <span>✋</span>
+                        Papel
+                    </button>
+
+                    <button type="submit" name="escolha" value="tesoura">
+                        <span>✌</span>
+                        Tesoura
+                    </button>
+
+                </form>
+            </section>
+
+        {% else %}
+
+            <section class="resultado final">
+                <h2>FIM DE JOGO!</h2>
+
+                {% if jogadorresultado == 5 %}
+                    <p>VOCÊ É O CAMPEÃO!</p>
+                {% else %}
+                    <p>O COMPUTADOR VENCEU!</p>
+                {% endif %}
+
+                <form method="POST" class="form-reiniciar">
+                    <button type="submit" name="reiniciar" value="sim" class="reiniciar">
+                        ↻ Reiniciar partida
+                    </button>
+                </form>
+
+            </section>
+
+        {% endif %}
+
+        {% if escolha_jogador and escolha_computador %}
+
+            <section class="resultado">
+                <h2>RESULTADO DA RODADA</h2>
+
+                <p>Você escolheu: <strong>{{ escolha_jogador|capitalize }}</strong></p>
+
+                <p>Computador escolheu: <strong>{{ escolha_computador|capitalize }}</strong></p>
+
+                <h2 class="mensagem">{{ resultado }}</h2>
+            </section>
+
+        {% endif %}
+
+        <footer>
+            <p>JOKENPÔ ARENA • DESAFIE O COMPUTADOR</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
